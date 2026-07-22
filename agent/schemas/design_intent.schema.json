@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nx-agent.local/schemas/design_intent.schema.json",
+  "title": "DesignIntent",
+  "description": "Structured, model-agnostic spec produced by agent/intake.py from natural language plus optional sketches/photos/drawings. This is the guardrail the modeler and QA subagents both read instead of the LLM free-handing geometry from raw images.",
+  "type": "object",
+  "required": ["kind", "units", "summary", "features"],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": ["part", "assembly"],
+      "description": "Whether the request describes a single part or a multi-component assembly."
+    },
+    "units": {
+      "type": "string",
+      "enum": ["mm", "in"],
+      "default": "mm"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-sentence plain-language description of what is being built, for the chat reply and QA report headers."
+    },
+    "material": {
+      "type": ["string", "null"],
+      "description": "Material called out by the user, if any (e.g. '6061-T6 aluminum'). Null if unspecified."
+    },
+    "base_shape": {
+      "type": "string",
+      "enum": ["rectangular_block", "cylinder", "custom_profile", "none"],
+      "default": "rectangular_block",
+      "description": "The primary sketch/extrusion shape a skill script should build. 'custom_profile' means the geometry must come from an attached DXF/CSV, not be inferred."
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "Named numeric dimensions in `units`. Keys are free-form but should match what the target skill's script expects (e.g. length/width/thickness for parametric-bracket).",
+      "additionalProperties": { "type": "number" }
+    },
+    "features": {
+      "type": "array",
+      "description": "Ordered list of features to apply on top of the base shape.",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["hole_pattern", "fillet", "chamfer", "boss", "pocket", "mate", "other"]
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "description": "Design constraints/tolerances called out by the user or visible in an attached drawing (e.g. 'hole spacing +/-0.1mm', 'must clear a 20mm bolt').",
+      "items": { "type": "string" }
+    },
+    "assembly_components": {
+      "type": "array",
+      "description": "Only present when kind=='assembly'. Each entry names a component and how it mates to the rest.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "source_skill": { "type": "string", "description": "Which skill/part produces this component, if generated rather than a stock part." },
+          "mate_type": { "type": "string", "enum": ["coincident", "concentric", "distance", "parallel", "none"] },
+          "mate_reference": { "type": "string" }
+        }
+      }
+    },
+    "source_images": {
+      "type": "array",
+      "description": "Relative filenames (within this job's design_specs/<job_id>/ directory) of the sketches/photos/drawings this spec was derived from.",
+      "items": { "type": "string" }
+    },
+    "needs_manufacturing_drawing": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

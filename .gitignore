@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/.chroma/
+data/.cache/
+data/design_specs/*/
+!data/design_specs/.gitkeep
+data/screenshots/*
+!data/screenshots/.gitkeep
+data/drawings/*
+!data/drawings/.gitkeep
+node_modules/
+ui/frontend/dist/
+.pytest_cache/
+*.egg-info/

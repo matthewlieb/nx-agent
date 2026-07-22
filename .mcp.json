@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "nx-mcp": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "nx_mcp.server"],
+      "cwd": "${CLAUDE_PROJECT_DIR}/vendor/NX_MCP",
+      "env": {
+        "UGII_BASE_DIR": "${UGII_BASE_DIR}"
+      }
+    }
+  }
+}
