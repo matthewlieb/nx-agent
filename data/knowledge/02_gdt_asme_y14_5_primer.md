@@ -49,7 +49,7 @@ A feature-control frame reads like: `⊕ ⌀0.2 Ⓜ A B Ⓜ C` — "true positio
 
 ## Common procurement-document patterns
 
-When SSI specifies a feature in an RFP or drawing, it typically writes:
+When a buyer specifies a feature in an RFP or drawing, it typically writes:
 
 ```
 HOLE PATTERN — 16x ⌀6.0±0.05  ⊕ ⌀0.1 Ⓜ A B C

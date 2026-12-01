@@ -3,7 +3,7 @@
 Gets the full NX_MCP tool set plus the project's Agent Skills (deterministic scripts under
 .claude/skills/). Never freehands geometry math for anything a skill covers — the skill
 scripts are the boundary that keeps that out of the LLM's hands, same as fusion360-agent's
-srf-cavity skill.
+deterministic part skills.
 
 Subagents in deepagents are stateless one-shot calls (fresh context, run to completion,
 return one compressed report) — this subagent does not itself run the repair loop; the

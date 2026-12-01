@@ -2,7 +2,7 @@
 
 An agentic stack that drives Siemens NX to build parts, simple assemblies, and manufacturing
 drawings from natural language, sketches, photos, and blueprints — the NX counterpart to the
-sibling `fusion360-agent/` repo, built on **deepagents** (LangGraph) instead of the Claude
+sibling [fusion360-agent](https://github.com/matthewlieb/fusion360-agent) repo, built on **deepagents** (LangGraph) instead of the Claude
 Agent SDK, with an added **QA/repair loop**: a separate, read-only verification agent checks
 every build against a structured design-intent spec and DFM rules, and can force up to 3
 automatic repair attempts before flagging a model for human review.
@@ -11,7 +11,7 @@ automatic repair attempts before flagging a model for human review.
 > draft requiring engineer review**. No code path can actuate physical hardware.
 
 See `docs/architecture.md` for the full diagram and `docs/roadmap.md` for what's deferred
-(notably: the SSI-specific flagship part is an open decision, not yet made).
+(notably: a domain-specific flagship demo part is an open decision, not yet made).
 
 ## Why this runs on Windows
 

@@ -51,7 +51,7 @@ flowchart TD
 - **Live:** UI → intake → orchestrator → nx-modeler (build) ⇄ nx-qa (verify) repair loop
   (capped at 3 attempts) → NX_MCP → NX. `parametric-bracket`, `simple-assembly`,
   `manufacturing-drawing`, `dfm-check` skills. General mechanical-design RAG corpus.
-- **Deferred:** the SSI-specific flagship part (see `roadmap.md`), a true blocking
+- **Deferred:** a domain-specific flagship part (see `roadmap.md`), a true blocking
   `interrupt_on` human-approval gate (v1 uses a soft status-file escalation instead), pgvector
   backend for RAG.
 
