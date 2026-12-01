@@ -2,17 +2,15 @@
 
 ## Flagship part — deferred (decide after the generic pipeline works)
 
-v1 deliberately ships only generic, non-SSI skills (`parametric-bracket`, `simple-assembly`,
-`manufacturing-drawing`, `dfm-check`) and a general mechanical-design RAG corpus. The
-SSI-specific flagship demo part is an open decision, not yet made — options considered:
+v1 deliberately ships only generic skills (`parametric-bracket`, `simple-assembly`,
+`manufacturing-drawing`, `dfm-check`) and a general mechanical-design RAG corpus. A
+domain-specific flagship demo part is an open decision, not yet made. The selection criteria:
 
-- **Quadrupole magnet pole** — a fully-specified, Poisson-Superfish-optimized SNS/SCL
-  quadrupole already exists in `fusion360-agent/MAGNET_HANDOFF.md` + `data/magnet/` (gradient
-  7.19 T/m, Ø124 bore, documented build sequence, non-confidential). Strong QA ground truth
-  (bore radius, 4x symmetry) if chosen.
-- **SRF cavity** — symmetric with fusion360-agent's existing demo (same part family, different
-  CAD backend), for an apples-to-apples comparison.
-- Something else entirely.
+- **Fully specified.** Public, non-confidential dimensions and a documented build sequence.
+- **Strong QA ground truth.** Features the read-only QA agent can measure directly, such as a
+  bore radius, a hole pattern or an N-fold symmetry.
+- **Comparable across CAD backends.** Ideally the same part family fusion360-agent builds, for
+  an apples-to-apples comparison.
 
 Revisit once `parametric-bracket` → `simple-assembly` → the QA/repair loop are proven end-to-end
 against real NX on the Windows box.

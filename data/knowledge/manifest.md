@@ -1,6 +1,6 @@
 # Knowledge corpus — manifest
 
-Every source in `data/knowledge/` is general mechanical-design knowledge — no SSI-specific or
+Every source in `data/knowledge/` is general mechanical-design knowledge — no proprietary or
 confidential material lives here (that's a deliberate v1 scope decision; see
 `docs/roadmap.md` "flagship part — deferred"). This manifest is the provenance record.
 
@@ -23,5 +23,5 @@ confidential material lives here (that's a deliberate v1 scope decision; see
 - If a source's confidentiality status is unclear, **do not add it**.
 - Never paste verbatim from copyrighted material; summarize and cite.
 - Anything labelled "internal," "proprietary," "ITAR," "export-controlled," "draft," or "NDA"
-  never enters this directory — that includes anything SSI-specific until the flagship-part
+  never enters this directory. Domain-specific material waits until the flagship-part
   decision (see `docs/roadmap.md`) is made and a deliberate second corpus is set up for it.
